@@ -286,7 +286,7 @@ class ChatGPT:
     ) -> ChatCompletion | openai.Stream[ChatCompletionChunk]:
         max_completion_tokens = self.get_max_completion_tokens(messages)
 
-        params = {
+        params: dict[str, Any] = {
             "model": self.model,
             "messages": messages,
             "temperature": self.temperature,
@@ -297,7 +297,7 @@ class ChatGPT:
         }
         if max_completion_tokens:
             params["max_completion_tokens"] = max_completion_tokens
-        return self.client.chat.completions.create(**params)  # type: ignore[call-overload]
+        return self.client.chat.completions.create(**params)
 
     def completion_message(self, messages: Messages) -> ChatCompletion:
         return cast(ChatCompletion, self.completion(messages, stream=False))
