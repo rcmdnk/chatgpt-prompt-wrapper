@@ -1,4 +1,4 @@
-import importlib
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -9,10 +9,6 @@ from chatgpt_prompt_wrapper import __version__
 
 
 def test_version() -> None:
-    try:
-        tomllib = importlib.import_module("tomllib")
-    except ModuleNotFoundError:
-        tomllib = importlib.import_module("tomli")
 
     with (Path(__file__).parents[1] / "pyproject.toml").open("rb") as f:
         version = tomllib.load(f)["project"]["version"]
